@@ -1,0 +1,31 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Best <span>Deals</span></h1>
+  <p class="page-hero__sub">Premium fragrances at every price point</p>
+</div>
+<section class="section">
+  <div class="section__header">
+    <h2 class="section__title">Shop by <span>Price</span></h2>
+  </div>
+  <div class="deals-grid" style="margin-bottom:60px">
+    {% assign price_tiers = '49|99|149|199|249|299' | split: '|' %}
+    {% for price in price_tiers %}
+      <a href="/collections/under-{{ price }}" class="deal-card">
+        <div class="deal-card__label">Under</div>
+        <div class="deal-card__price">${{ price }}</div>
+        <div class="deal-card__cta">Shop Now &rarr;</div>
+      </a>
+    {% endfor %}
+  </div>
+  {% assign sale_collection = collections['sale'] %}
+  {% if sale_collection.products.size > 0 %}
+    <div class="section__header">
+      <h2 class="section__title">On <span>Sale Now</span></h2>
+      <a href="/collections/sale" class="section__link">View All &rarr;</a>
+    </div>
+    <div class="product-grid">
+      {% for product in sale_collection.products limit: 8 %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

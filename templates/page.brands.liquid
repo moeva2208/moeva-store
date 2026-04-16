@@ -1,0 +1,34 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Our <span>Brands</span></h1>
+  <p class="page-hero__sub">Over 30 premium fragrance houses curated for you</p>
+</div>
+
+<section class="section">
+  {% assign all_brands = 'Afnan|Ahmed Al Maghrabi|Al Ezz Oud|Al Majed Oud|Arabiyat Prestige|Armaf|Assaf|Brandy|DyRose|Fragrance World|French Avenue|Hamidi|Iven|Jo Milano|Khadlaj|Lattafa|Lattafa Pride|Laverne|Lord of History|Niche Emirati|Nusuk|Paris Corner|Rasasi|Rayhaan|Riiffs|Rue Broca|Samam|Zimaya|Zodiac' | split: '|' %}
+
+  <div class="search-bar" style="margin-bottom:40px;max-width:500px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="brandSearch" placeholder="Search brands..." oninput="filterBrands(this.value)">
+  </div>
+
+  <div class="brands-directory" id="brandsDirectory">
+    {% for brand in all_brands %}
+      <a href="/collections/{{ brand | handle }}"
+         class="brand-directory-card"
+         data-name="{{ brand | downcase }}">
+        <div class="brand-directory-card__letter">{{ brand | slice: 0 }}</div>
+        <div class="brand-directory-card__name">{{ brand }}</div>
+        <div class="brand-directory-card__arrow">&rarr;</div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+function filterBrands(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.brand-directory-card').forEach(function(el) {
+    el.style.display = (!q || el.dataset.name.includes(q)) ? '' : 'none';
+  });
+}
+</script>

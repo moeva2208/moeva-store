@@ -1,0 +1,23 @@
+<div class="product-card-h">
+  <a href="{{ product.url }}" class="product-card-h__img">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | img_url: '160x' }}"
+           alt="{{ product.featured_image.alt | default: product.title | escape }}"
+           loading="lazy" width="80" height="96">
+    {% else %}
+      <div class="product-card-h__placeholder">&#129714;</div>
+    {% endif %}
+  </a>
+  <div class="product-card-h__info">
+    <div class="product-card-h__brand">{{ product.vendor }}</div>
+    <a href="{{ product.url }}" class="product-card-h__name">{{ product.title }}</a>
+    <div class="product-card-h__notes">{{ product.metafields.custom.scent_notes | default: product.product_type }}</div>
+    <div class="product-card-h__footer">
+      {% render 'price', product: product %}
+      <button class="product-card__atc js-atc"
+              data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+        + Add to Cart
+      </button>
+    </div>
+  </div>
+</div>

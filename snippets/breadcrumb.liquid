@@ -1,0 +1,32 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/" class="breadcrumb__link">Home</a>
+  <span class="breadcrumb__sep">/</span>
+
+  {% if template == 'collection' %}
+    <span class="breadcrumb__current">{{ collection.title }}</span>
+
+  {% elsif template == 'product' %}
+    {% if collection %}
+      <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+      <span class="breadcrumb__sep">/</span>
+    {% endif %}
+    <span class="breadcrumb__current">{{ product.title }}</span>
+
+  {% elsif template == 'page' %}
+    <span class="breadcrumb__current">{{ page.title }}</span>
+
+  {% elsif template == 'blog' %}
+    <span class="breadcrumb__current">{{ blog.title }}</span>
+
+  {% elsif template == 'article' %}
+    <a href="{{ blog.url }}" class="breadcrumb__link">{{ blog.title }}</a>
+    <span class="breadcrumb__sep">/</span>
+    <span class="breadcrumb__current">{{ article.title }}</span>
+
+  {% elsif template == 'cart' %}
+    <span class="breadcrumb__current">Cart</span>
+
+  {% elsif template == 'search' %}
+    <span class="breadcrumb__current">Search</span>
+  {% endif %}
+</nav>

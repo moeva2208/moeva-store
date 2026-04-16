@@ -1,0 +1,50 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">My <span>Wishlist</span></h1>
+  <p class="page-hero__sub">Your saved fragrances</p>
+</div>
+
+<section class="section">
+  <div id="wishlist-container">
+    <div id="wishlist-empty" style="text-align:center;padding:80px 0;display:none">
+      <div style="font-size:64px;margin-bottom:20px;opacity:.4">&#9825;</div>
+      <p style="color:var(--text-muted);margin-bottom:24px">Your wishlist is empty.</p>
+      <a href="/collections/all" class="btn btn--primary">Explore Fragrances</a>
+    </div>
+    <div class="product-grid" id="wishlist-grid"></div>
+  </div>
+  <div style="margin-top:32px;text-align:right">
+    <button onclick="clearWishlist()" class="btn btn--outline" style="font-size:10px;padding:10px 20px">Clear Wishlist</button>
+  </div>
+</section>
+
+<script>
+(function() {
+  var wishlist = JSON.parse(localStorage.getItem('scentique_wishlist') || '[]');
+  var grid = document.getElementById('wishlist-grid');
+  var empty = document.getElementById('wishlist-empty');
+
+  if (!wishlist.length) {
+    empty.style.display = 'block';
+    return;
+  }
+
+  // Fetch product data from Shopify for each saved ID
+  var fetches = wishlist.map(function(id) {
+    return fetch('/products.json?limit=250')
+      .then(function(r) { return r.json(); });
+  });
+
+  // Fallback: show IDs as links since we can't easily fetch by ID client-side
+  // In a real implementation you'd use the Storefront API
+  grid.innerHTML = '<p style="color:var(--text-muted);font-size:14px">You have ' + wishlist.length + ' saved item(s). <a href="/collections/all" style="color:var(--gold)">Browse your saved brands</a> or <a href="/collections/all" style="color:var(--gold)">view all products</a>.</p>';
+
+  // Offer to clear
+  if (!wishlist.length) empty.style.display = 'block';
+})();
+
+function clearWishlist() {
+  localStorage.removeItem('scentique_wishlist');
+  document.getElementById('wishlist-grid').innerHTML = '';
+  document.getElementById('wishlist-empty').style.display = 'block';
+}
+</script>

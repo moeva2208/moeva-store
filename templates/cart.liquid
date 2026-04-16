@@ -1,0 +1,47 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Shopping <span>Cart</span></h1>
+</div>
+
+<section class="section">
+  {% if cart.item_count == 0 %}
+    <div style="text-align:center;padding:80px 0">
+      <div style="font-size:64px;margin-bottom:24px;opacity:.4">🛒</div>
+      <p style="color:var(--text-muted);font-size:15px;margin-bottom:24px">Your cart is currently empty.</p>
+      <a href="/collections/all" class="btn btn--primary">Start Shopping</a>
+    </div>
+  {% else %}
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start">
+      <div>
+        {% for item in cart.items %}
+          <div class="cart-item" style="padding:24px 0">
+            <img class="cart-item__img" src="{{ item.image | img_url: '160x' }}" alt="{{ item.title | escape }}" loading="lazy">
+            <div class="cart-item__info">
+              <div class="cart-item__brand">{{ item.vendor }}</div>
+              <div class="cart-item__name" style="font-size:15px">{{ item.product.title }}</div>
+              {% unless item.variant.title == 'Default Title' %}
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">{{ item.variant.title }}</div>
+              {% endunless %}
+              <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div style="background:var(--dark3);border:1px solid var(--border);padding:28px;position:sticky;top:100px">
+        <h3 style="font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px">Order Summary</h3>
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;color:var(--text-muted)">
+          <span>Subtotal</span><span>{{ cart.total_price | money }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:24px;font-size:14px;color:var(--text-muted)">
+          <span>Shipping</span><span>Calculated at checkout</span>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;margin-bottom:24px">
+          <span style="font-size:14px">Total</span>
+          <span style="font-size:20px;color:var(--gold);font-family:var(--font-heading)">{{ cart.total_price | money }}</span>
+        </div>
+        <a href="{{ routes.checkout_url }}" class="btn btn--primary btn--full">Proceed to Checkout</a>
+        <a href="/collections/all" class="btn btn--outline btn--full" style="margin-top:10px">Continue Shopping</a>
+      </div>
+    </div>
+  {% endif %}
+</section>

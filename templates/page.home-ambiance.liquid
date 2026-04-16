@@ -1,0 +1,48 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Home &amp; <span>Ambiance</span></h1>
+  <p class="page-hero__sub">Transform your space with the scent of the Orient</p>
+</div>
+
+<section class="section">
+  <div class="ambiance-hero-grid">
+    <a href="/collections/incense" class="ambiance-hero-card">
+      <div class="ambiance-hero-card__icon">&#129668;</div>
+      <h2 class="ambiance-hero-card__title">Incense</h2>
+      <p class="ambiance-hero-card__desc">Traditional Arabic incense sticks, cones, and coils sourced from the finest Arabian and Indian suppliers.</p>
+      <span class="ambiance-hero-card__cta">Shop Incense &rarr;</span>
+    </a>
+    <a href="/collections/bakhoor" class="ambiance-hero-card">
+      <div class="ambiance-hero-card__icon">&#128293;</div>
+      <h2 class="ambiance-hero-card__title">Bakhoor</h2>
+      <p class="ambiance-hero-card__desc">Premium scented wood chips and resin blends, burned on charcoal to fill your home with warm, luxurious fragrance.</p>
+      <span class="ambiance-hero-card__cta">Shop Bakhoor &rarr;</span>
+    </a>
+    <a href="/collections/oud-moattar" class="ambiance-hero-card">
+      <div class="ambiance-hero-card__icon">&#127981;</div>
+      <h2 class="ambiance-hero-card__title">Oud Moattar</h2>
+      <p class="ambiance-hero-card__desc">Scented oud wood chips and oils — the purest form of Arabian fragrance for the home and body.</p>
+      <span class="ambiance-hero-card__cta">Shop Oud Moattar &rarr;</span>
+    </a>
+    <a href="/collections/air-fresheners" class="ambiance-hero-card">
+      <div class="ambiance-hero-card__icon">&#127803;</div>
+      <h2 class="ambiance-hero-card__title">Air Fresheners</h2>
+      <p class="ambiance-hero-card__desc">Luxury room and car sprays, reed diffusers, and plug-ins infused with premium fragrance oils.</p>
+      <span class="ambiance-hero-card__cta">Shop Air Fresheners &rarr;</span>
+    </a>
+  </div>
+</section>
+
+{% assign ambiance_collection = collections['home-ambiance'] %}
+{% if ambiance_collection.products.size > 0 %}
+  <section class="section section--dark">
+    <div class="section__header">
+      <h2 class="section__title">Featured <span>Products</span></h2>
+      <a href="/collections/home-ambiance" class="section__link">View All &rarr;</a>
+    </div>
+    <div class="product-grid">
+      {% for product in ambiance_collection.products limit: 8 %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

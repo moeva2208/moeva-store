@@ -1,0 +1,75 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">
+    {{ collection.title | split: ' ' | first }}
+    <span>{{ collection.title | split: ' ' | slice: 1, 10 | join: ' ' }}</span>
+  </h1>
+  {% if collection.description != blank %}
+    <p class="page-hero__sub">{{ collection.description | strip_html }}</p>
+  {% endif %}
+</div>
+
+<section class="section">
+
+  {%- comment -%} Filter by tag {%- endcomment -%}
+  {% if collection.all_tags.size > 0 %}
+    <div class="filter-row">
+      <a class="filter-btn {% unless current_tags %}active{% endunless %}" href="{{ collection.url }}">All</a>
+      {% for tag in collection.all_tags %}
+        <a class="filter-btn {% if current_tags contains tag %}active{% endif %}"
+           href="{{ collection.url }}/{{ tag | handle }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {%- comment -%} Search within collection {%- endcomment -%}
+  <div class="search-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="collectionSearch" placeholder="Search fragrances..." oninput="filterProducts(this.value)">
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    {% for product in collection.products %}
+      <div class="product-grid__item"
+           data-title="{{ product.title | downcase }}"
+           data-vendor="{{ product.vendor | downcase }}"
+           data-tags="{{ product.tags | join: ',' | downcase }}">
+        {% render 'product-card', product: product %}
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);padding:40px 0">No products found in this collection.</p>
+    {% endfor %}
+  </div>
+
+  {%- comment -%} Pagination {%- endcomment -%}
+  {% if paginate.pages > 1 %}
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:48px">
+      {% if paginate.previous %}
+        <a href="{{ paginate.previous.url }}" class="btn btn--outline" style="padding:10px 24px">← Prev</a>
+      {% endif %}
+      {% for part in paginate.parts %}
+        {% if part.is_link %}
+          <a href="{{ part.url }}" class="btn btn--outline" style="padding:10px 24px">{{ part.title }}</a>
+        {% else %}
+          <span class="btn btn--primary" style="padding:10px 24px">{{ part.title }}</span>
+        {% endif %}
+      {% endfor %}
+      {% if paginate.next %}
+        <a href="{{ paginate.next.url }}" class="btn btn--outline" style="padding:10px 24px">Next →</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</section>
+
+<script>
+function filterProducts(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#productGrid .product-grid__item').forEach(function(el) {
+    const match = !q
+      || el.dataset.title.includes(q)
+      || el.dataset.vendor.includes(q)
+      || el.dataset.tags.includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+</script>

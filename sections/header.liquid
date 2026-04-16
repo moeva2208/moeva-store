@@ -1,0 +1,47 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+
+    <a href="{{ routes.root_url }}" class="site-logo" aria-label="{{ shop.name }}">
+      {{ shop.name | split: ' ' | first }}<span>{{ shop.name | split: ' ' | last }}</span>
+    </a>
+
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="site-nav__item">
+        <a class="site-nav__link{% if request.page_type == 'index' %} site-nav__link--active{% endif %}"
+           href="{{ routes.root_url }}">Home</a>
+      </div>
+
+      {% for link in linklists.main-menu.links %}
+        <div class="site-nav__item {% if link.links.size > 0 %}has-dropdown{% endif %}">
+          <a class="site-nav__link{% if link.active %} site-nav__link--active{% endif %}"
+             href="{{ link.url }}">{{ link.title }}</a>
+          {% if link.links.size > 0 %}
+            <div class="site-nav__dropdown">
+              {% for child in link.links %}
+                <a href="{{ child.url }}">{{ child.title }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+
+    <div class="site-header__icons">
+      <a href="{{ routes.search_url }}" class="site-header__icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <button class="site-header__icon js-open-cart" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count-badge js-cart-count">{{ cart.item_count }}</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

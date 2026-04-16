@@ -1,0 +1,179 @@
+{% assign product = product %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<div class="product-page">
+
+  {%- comment -%} Gallery {%- endcomment -%}
+  <div class="product-page__gallery">
+    {% if product.images.size > 0 %}
+      <img class="product-page__img"
+           id="mainImage"
+           src="{{ product.featured_image | img_url: '800x' }}"
+           alt="{{ product.featured_image.alt | default: product.title | escape }}">
+
+      {% if product.images.size > 1 %}
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          {% for image in product.images limit: 5 %}
+            <img src="{{ image | img_url: '120x' }}"
+                 alt="{{ image.alt | escape }}"
+                 loading="lazy"
+                 style="width:80px;height:96px;object-fit:cover;cursor:pointer;border:1px solid var(--border);transition:border-color .2s"
+                 onclick="document.getElementById('mainImage').src='{{ image | img_url: '800x' }}';this.parentNode.querySelectorAll('img').forEach(function(i){i.style.borderColor='var(--border)'});this.style.borderColor='var(--gold)'">
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    {% else %}
+      <div style="width:100%;aspect-ratio:3/4;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:96px;opacity:.4">🫙</div>
+    {% endif %}
+  </div>
+
+  {%- comment -%} Info {%- endcomment -%}
+  <div class="product-page__info">
+    <div class="product-page__brand">{{ product.vendor }}</div>
+    <h1 class="product-page__title">{{ product.title }}</h1>
+
+    <div style="margin:12px 0">
+      <span class="product-page__price" id="variantPrice">{{ current_variant.price | money }}</span>
+      {% if current_variant.compare_at_price > current_variant.price %}
+        <span class="product-page__compare-price" id="variantCompare">{{ current_variant.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.description != blank %}
+      <div class="product-page__desc">{{ product.description }}</div>
+    {% endif %}
+
+    {%- comment -%} Variant Selector {%- endcomment -%}
+    {% unless product.has_only_default_variant %}
+      <div style="margin-bottom:20px">
+        {% for option in product.options_with_values %}
+          <div style="margin-bottom:14px">
+            <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">
+              {{ option.name }}
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              {% for value in option.values %}
+                <button class="filter-btn js-variant-option"
+                        data-option="{{ option.position }}"
+                        data-value="{{ value }}"
+                        {% if option.selected_value == value %}style="border-color:var(--gold);color:var(--gold)"{% endif %}>
+                  {{ value }}
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endunless %}
+
+    {%- comment -%} Qty + ATC {%- endcomment -%}
+    <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+      <div class="qty-control">
+        <button class="qty-btn js-qty-btn" data-delta="-1">&#8722;</button>
+        <input class="qty-input js-qty-input" type="number" value="1" min="1" max="99">
+        <button class="qty-btn js-qty-btn" data-delta="1">&#43;</button>
+      </div>
+      <button class="btn btn--primary js-atc"
+              data-variant-id="{{ current_variant.id }}"
+              {% unless current_variant.available %}disabled style="opacity:.5;cursor:not-allowed"{% endunless %}
+              style="flex:1">
+        {% if current_variant.available %}Add to Cart{% else %}Sold Out{% endif %}
+      </button>
+    </div>
+
+    {%- comment -%} Meta {%- endcomment -%}
+    <div class="product-page__meta">
+      {% if product.metafields.custom.scent_notes != blank %}
+        <div class="product-page__meta-row">
+          <span class="product-page__meta-label">Scent Notes</span>
+          <span>{{ product.metafields.custom.scent_notes }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.concentration != blank %}
+        <div class="product-page__meta-row">
+          <span class="product-page__meta-label">Concentration</span>
+          <span>{{ product.metafields.custom.concentration }}</span>
+        </div>
+      {% endif %}
+      <div class="product-page__meta-row">
+        <span class="product-page__meta-label">Brand</span>
+        <span>{{ product.vendor }}</span>
+      </div>
+      {% if product.type != blank %}
+        <div class="product-page__meta-row">
+          <span class="product-page__meta-label">Category</span>
+          <span>{{ product.type }}</span>
+        </div>
+      {% endif %}
+      <div class="product-page__meta-row">
+        <span class="product-page__meta-label">SKU</span>
+        <span>{{ current_variant.sku | default: 'N/A' }}</span>
+      </div>
+    </div>
+
+    {%- comment -%} Trust badges {%- endcomment -%}
+    <div style="display:flex;gap:24px;margin-top:28px;flex-wrap:wrap">
+      {% assign badges = '100% Authentic|Free Shipping $150+|Easy Returns|COD Available' | split: '|' %}
+      {% for badge in badges %}
+        <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);display:flex;align-items:center;gap:6px">
+          <span style="color:var(--gold)">&#10003;</span> {{ badge }}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{%- comment -%} Related Products {%- endcomment -%}
+{% if recommendations.products.size > 0 %}
+  <section class="section section--dark">
+    <div class="section__header">
+      <h2 class="section__title">You May Also <span>Like</span></h2>
+    </div>
+    <div class="product-grid">
+      {% for rec in recommendations.products limit: 4 %}
+        {% render 'product-card', product: rec %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<script>
+(function(){
+  var productVariants = {{ product.variants | json }};
+  var selectedOptions = [
+    {{ current_variant.option1 | json }},
+    {{ current_variant.option2 | json }},
+    {{ current_variant.option3 | json }}
+  ];
+
+  function findVariant() {
+    return productVariants.find(function(v) {
+      return v.option1 === selectedOptions[0]
+          && (v.option2 == null || v.option2 === selectedOptions[1])
+          && (v.option3 == null || v.option3 === selectedOptions[2]);
+    });
+  }
+
+  document.querySelectorAll('.js-variant-option').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var optIdx = parseInt(this.dataset.option) - 1;
+      selectedOptions[optIdx] = this.dataset.value;
+      document.querySelectorAll('[data-option="' + this.dataset.option + '"]').forEach(function(b) {
+        b.style.borderColor = 'var(--border)';
+        b.style.color = 'var(--text-muted)';
+      });
+      this.style.borderColor = 'var(--gold)';
+      this.style.color = 'var(--gold)';
+      var variant = findVariant();
+      if (variant) {
+        var atcBtn = document.querySelector('.js-atc');
+        if (atcBtn) atcBtn.dataset.variantId = variant.id;
+        var priceEl = document.getElementById('variantPrice');
+        if (priceEl) priceEl.textContent = (variant.price / 100).toLocaleString('en-US', {style:'currency',currency:'USD'});
+      }
+    });
+  });
+})();
+</script>

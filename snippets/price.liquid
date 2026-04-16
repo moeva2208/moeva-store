@@ -1,0 +1,13 @@
+{% if product.price_varies %}
+  <span class="price">From {{ product.price_min | money }}</span>
+{% else %}
+  <span class="price {% if product.compare_at_price > product.price %}price--sale{% endif %}">
+    {{ product.price | money }}
+  </span>
+  {% if product.compare_at_price > product.price %}
+    <span class="price__compare">{{ product.compare_at_price | money }}</span>
+    <span class="price__savings">
+      Save {{ product.compare_at_price | minus: product.price | money }}
+    </span>
+  {% endif %}
+{% endif %}

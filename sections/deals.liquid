@@ -1,0 +1,24 @@
+<section class="section section--dark">
+  <div class="section__header">
+    <h2 class="section__title">Best <span>Deals</span></h2>
+    <a href="/collections/all" class="section__link">All Products &rarr;</a>
+  </div>
+  <div class="deals-grid">
+    {% assign price_tiers = '49|99|149|199|249|299' | split: '|' %}
+    {% for price in price_tiers %}
+      <a href="/collections/under-{{ price }}" class="deal-card">
+        <div class="deal-card__label">Under</div>
+        <div class="deal-card__price">${{ price }}</div>
+        <div class="deal-card__cta">Shop Now &rarr;</div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deals / Price Tiers",
+  "settings": [],
+  "presets": [{ "name": "Deals" }]
+}
+{% endschema %}

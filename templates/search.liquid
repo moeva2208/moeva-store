@@ -1,0 +1,37 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Search <span>Results</span></h1>
+  {% if search.performed %}
+    <p class="page-hero__sub">
+      {{ search.results_count }} result{{ search.results_count | pluralize: '', 's' }} for
+      &ldquo;{{ search.terms | escape }}&rdquo;
+    </p>
+  {% endif %}
+</div>
+
+<section class="section">
+
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <div class="search-bar" style="margin-bottom:40px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" name="q" value="{{ search.terms | escape }}" placeholder="Search fragrances, brands, notes...">
+      <input type="hidden" name="type" value="product">
+    </div>
+  </form>
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p style="color:var(--text-muted);padding:40px 0;text-align:center">
+        No results found. Try a different keyword.
+      </p>
+    {% else %}
+      <div class="product-grid">
+        {% for result in search.results %}
+          {% if result.object_type == 'product' %}
+            {% render 'product-card', product: result %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+
+</section>

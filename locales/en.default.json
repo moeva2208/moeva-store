@@ -1,0 +1,18 @@
+{
+  "general": {
+    "search": { "placeholder": "Search fragrances, brands, notes..." }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping Cart",
+      "empty": "Your cart is currently empty.",
+      "checkout": "Proceed to Checkout"
+    }
+  }
+}

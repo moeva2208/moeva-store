@@ -1,0 +1,54 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__grid">
+
+    <div>
+      <div class="footer-brand">{{ shop.name }}</div>
+      <p class="footer-desc">{{ section.settings.footer_description }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="/collections/men">Men</a>
+      <a href="/collections/women">Women</a>
+      <a href="/collections/unisex">Unisex</a>
+      <a href="/collections/gift-sets">Gift Sets</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="/policies/shipping-policy">Shipping Policy</a>
+      <a href="/policies/refund-policy">Returns</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="/pages/faq">FAQ</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="/pages/about">About Us</a>
+      <a href="/pages/wholesale">Wholesale</a>
+      {% if blogs.news.articles.size > 0 %}
+        <a href="/blogs/news">Journal</a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+    <span>Visa &middot; Mastercard &middot; PayPal &middot; COD</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "footer_description",
+      "label": "Footer Description",
+      "default": "Your destination for premium multi-brand perfumes. Authenticity guaranteed on every bottle."
+    }
+  ]
+}
+{% endschema %}

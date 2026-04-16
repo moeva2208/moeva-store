@@ -1,0 +1,35 @@
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Shopping Cart</h2>
+    <button class="cart-drawer__close" id="cart-close" aria-label="Close cart">&#x2715;</button>
+  </div>
+
+  <div class="cart-drawer__items" id="cart-items">
+    {% if cart.item_count == 0 %}
+      <p class="cart-drawer__empty">Your cart is empty</p>
+    {% else %}
+      {% for item in cart.items %}
+        <div class="cart-item" data-key="{{ item.key }}">
+          <img class="cart-item__img" src="{{ item.image | img_url: '120x' }}" alt="{{ item.product.title | escape }}" loading="lazy">
+          <div class="cart-item__info">
+            <div class="cart-item__brand">{{ item.vendor }}</div>
+            <div class="cart-item__name">{{ item.product.title }}</div>
+            <div class="cart-item__price">{{ item.final_line_price | money }} &times; {{ item.quantity }}</div>
+          </div>
+          <button class="cart-item__remove js-remove-item" data-key="{{ item.key }}" aria-label="Remove">&#x2715;</button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="cart-drawer__footer">
+    <div class="cart-subtotal">
+      <span>Total</span>
+      <span class="cart-subtotal__amount" id="cart-subtotal">{{ cart.total_price | money }}</span>
+    </div>
+    <a href="{{ routes.checkout_url }}" class="btn btn--primary btn--full">Proceed to Checkout</a>
+    <a href="{{ routes.cart_url }}" class="btn btn--outline btn--full" style="margin-top:10px">View Cart</a>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<section class="section {% if section.settings.dark_bg %}section--dark{% endif %}">
+  <div class="section__header">
+    <h2 class="section__title">Customer <span>Reviews</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    {% for block in section.blocks %}
+      <div class="testimonial-card" {{ block.shopify_attributes }}>
+        <div class="testimonial-card__stars">
+          {% assign stars = block.settings.rating | default: 5 %}
+          {% for i in (1..stars) %}<span class="star">&#9733;</span>{% endfor %}
+        </div>
+        <p class="testimonial-card__text">&ldquo;{{ block.settings.text }}&rdquo;</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__name">{{ block.settings.name }}</div>
+          <div class="testimonial-card__location">{{ block.settings.location }}</div>
+        </div>
+      </div>
+    {% else %}
+      {% assign sample_reviews = 'Amazing quality and fast delivery. The Lattafa Raghba is exactly as described, rich and long lasting!|Bought Rasasi Hawas as a gift — it came beautifully packaged and smells incredible. Will order again.|Finally a one-stop shop for authentic Arab perfumes. Prices are fair and shipping was super fast.' | split: '|' %}
+      {% assign sample_names = 'Ahmed K.|Sarah M.|Omar T.' | split: '|' %}
+      {% assign sample_locs = 'Dubai, UAE|London, UK|Doha, Qatar' | split: '|' %}
+      {% for review in sample_reviews %}
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="testimonial-card__text">&ldquo;{{ review }}&rdquo;</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__name">{{ sample_names[forloop.index0] }}</div>
+            <div class="testimonial-card__location">{{ sample_locs[forloop.index0] }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "checkbox", "id": "dark_bg", "label": "Dark background", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Review Text" },
+        { "type": "text", "id": "name", "label": "Customer Name" },
+        { "type": "text", "id": "location", "label": "Location" },
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials" }]
+}
+{% endschema %}

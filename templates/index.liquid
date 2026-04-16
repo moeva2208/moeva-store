@@ -1,0 +1,38 @@
+{% section 'hero' %}
+{% section 'brands-strip' %}
+
+<section class="section">
+  <div class="section__header">
+    <h2 class="section__title">Shop by <span>Category</span></h2>
+  </div>
+  <div class="categories-grid">
+    <a href="/collections/men" class="cat-card">
+      <div class="cat-card__icon">&#128084;</div>
+      <div class="cat-card__name">Men</div>
+      <div class="cat-card__count">{% if collections['men'].products_count > 0 %}{{ collections['men'].products_count }} fragrances{% else %}Explore Collection{% endif %}</div>
+    </a>
+    <a href="/collections/women" class="cat-card">
+      <div class="cat-card__icon">&#127800;</div>
+      <div class="cat-card__name">Women</div>
+      <div class="cat-card__count">{% if collections['women'].products_count > 0 %}{{ collections['women'].products_count }} fragrances{% else %}Explore Collection{% endif %}</div>
+    </a>
+    <a href="/collections/unisex" class="cat-card">
+      <div class="cat-card__icon">&#10024;</div>
+      <div class="cat-card__name">Unisex</div>
+      <div class="cat-card__count">{% if collections['unisex'].products_count > 0 %}{{ collections['unisex'].products_count }} fragrances{% else %}Explore Collection{% endif %}</div>
+    </a>
+    <a href="/collections/gift-sets" class="cat-card">
+      <div class="cat-card__icon">&#127873;</div>
+      <div class="cat-card__name">Gift Sets</div>
+      <div class="cat-card__count">{% if collections['gift-sets'].products_count > 0 %}{{ collections['gift-sets'].products_count }} curated sets{% else %}Explore Collection{% endif %}</div>
+    </a>
+  </div>
+</section>
+
+{% section 'featured-collection' %}
+{% section 'promo-banner' %}
+{% section 'home-ambiance' %}
+{% section 'deals' %}
+{% section 'brands-showcase' %}
+{% section 'testimonials' %}
+{% section 'newsletter' %}

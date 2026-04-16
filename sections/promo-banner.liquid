@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="promo-banner">
+    <div class="promo-banner__content">
+      <h2 class="promo-banner__title">
+        {{ section.settings.heading_line1 }} <span>{{ section.settings.heading_highlight }}</span>
+      </h2>
+      <p class="promo-banner__text">{{ section.settings.subtext }}</p>
+      {% if section.settings.btn_label != blank %}
+        <a href="{{ section.settings.btn_url }}" class="btn btn--primary" style="margin-top:24px">
+          {{ section.settings.btn_label }}
+        </a>
+      {% endif %}
+    </div>
+    <div class="promo-banner__stats">
+      {% for block in section.blocks %}
+        <div class="promo-stat" {{ block.shopify_attributes }}>
+          <div class="promo-stat__num">{{ block.settings.number }}</div>
+          <div class="promo-stat__label">{{ block.settings.label }}</div>
+        </div>
+      {% else %}
+        <div class="promo-stat"><div class="promo-stat__num">30+</div><div class="promo-stat__label">Premium Brands</div></div>
+        <div class="promo-stat"><div class="promo-stat__num">300+</div><div class="promo-stat__label">Fragrances</div></div>
+        <div class="promo-stat"><div class="promo-stat__num">24h</div><div class="promo-stat__label">Fast Dispatch</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo Banner",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading_line1", "label": "Heading", "default": "Discover the" },
+    { "type": "text", "id": "heading_highlight", "label": "Highlighted Word", "default": "Oud Collection" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Experience the richness of traditional Arabian oud blended with modern luxury." },
+    { "type": "text", "id": "btn_label", "label": "Button Label", "default": "Explore Now" },
+    { "type": "url", "id": "btn_url", "label": "Button URL" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "30+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Premium Brands" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Promo Banner" }]
+}
+{% endschema %}

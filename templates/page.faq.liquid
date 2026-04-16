@@ -1,0 +1,119 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Frequently Asked <span>Questions</span></h1>
+  <p class="page-hero__sub">Everything you need to know</p>
+</div>
+
+<section class="section">
+  <div style="max-width:800px;margin:0 auto">
+
+    {% assign faq_categories = 'Orders & Shipping|Products & Authenticity|Returns & Refunds|Wholesale' | split: '|' %}
+
+    <div class="faq-nav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px">
+      {% for cat in faq_categories %}
+        <button class="filter-btn {% if forloop.first %}active{% endif %}"
+                onclick="showFaqCat('{{ cat | handle }}', this)">{{ cat }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="faq-category" id="faq-orders-shipping">
+      <h2 class="faq-cat-title">Orders &amp; Shipping</h2>
+      {% assign shipping_faqs = 'How long does delivery take?|We deliver within 2–3 business days for standard shipping. Express options are available at checkout.|Do you offer free shipping?|Yes! Orders over $150 qualify for free standard shipping. COD (Cash on Delivery) is also available.|Can I track my order?|Yes. Once dispatched, you will receive a tracking link via email or SMS.|Do you ship internationally?|Currently we ship within Qatar, Kuwait, and India. More countries coming soon.' | split: '|' %}
+      {% assign i = 0 %}
+      {% for item in shipping_faqs %}
+        {% assign mod = i | modulo: 2 %}
+        {% if mod == 0 %}
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              {{ item }} <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>{{ shipping_faqs[i | plus: 1] }}</p>
+            </div>
+          </div>
+        {% endif %}
+        {% assign i = i | plus: 1 %}
+      {% endfor %}
+    </div>
+
+    <div class="faq-category" id="faq-products-authenticity" style="display:none">
+      <h2 class="faq-cat-title">Products &amp; Authenticity</h2>
+      {% assign product_faqs = 'Are all products authentic?|Absolutely. Every product we sell is sourced directly from authorized brand distributors. We guarantee 100% authenticity.|What does EDP / EDT mean?|EDP (Eau de Parfum) has a higher fragrance concentration (15–20%) and lasts longer. EDT (Eau de Toilette) is lighter (5–15%) and better for daytime wear.|How do I choose the right fragrance?|Use our scent categories (Oud, Floral, Fresh, Woody) to narrow your search. You can also contact us for personalized recommendations.|What is Bakhoor?|Bakhoor is wood chips soaked in fragrant oils, burned in a special incense burner to perfume homes and clothing — a deeply traditional Arabian practice.' | split: '|' %}
+      {% assign j = 0 %}
+      {% for item in product_faqs %}
+        {% assign mod = j | modulo: 2 %}
+        {% if mod == 0 %}
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              {{ item }} <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>{{ product_faqs[j | plus: 1] }}</p>
+            </div>
+          </div>
+        {% endif %}
+        {% assign j = j | plus: 1 %}
+      {% endfor %}
+    </div>
+
+    <div class="faq-category" id="faq-returns-refunds" style="display:none">
+      <h2 class="faq-cat-title">Returns &amp; Refunds</h2>
+      {% assign return_faqs = 'What is your return policy?|We accept returns of unopened, unused products within 14 days of delivery. Items must be in original packaging.|How do I start a return?|Contact our support team via the Contact page or WhatsApp with your order number and reason for return.|When will I receive my refund?|Refunds are processed within 5–7 business days after we receive the returned item.|Can I exchange a product?|Yes, exchanges are possible for a different size or fragrance of equal value. Contact us to arrange.' | split: '|' %}
+      {% assign k = 0 %}
+      {% for item in return_faqs %}
+        {% assign mod = k | modulo: 2 %}
+        {% if mod == 0 %}
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              {{ item }} <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>{{ return_faqs[k | plus: 1] }}</p>
+            </div>
+          </div>
+        {% endif %}
+        {% assign k = k | plus: 1 %}
+      {% endfor %}
+    </div>
+
+    <div class="faq-category" id="faq-wholesale" style="display:none">
+      <h2 class="faq-cat-title">Wholesale</h2>
+      {% assign wholesale_faqs = 'Do you offer wholesale pricing?|Yes! We have a B2B wholesale program for retailers, salons, and distributors. Visit our Wholesale page for details.|What is the minimum order for wholesale?|Minimum wholesale orders start from $500. Volume discounts apply at higher quantities.|How do I apply for a wholesale account?|Fill out the application form on our Wholesale page. Our team will review and respond within 2 business days.' | split: '|' %}
+      {% assign l = 0 %}
+      {% for item in wholesale_faqs %}
+        {% assign mod = l | modulo: 2 %}
+        {% if mod == 0 %}
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              {{ item }} <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>{{ wholesale_faqs[l | plus: 1] }}</p>
+            </div>
+          </div>
+        {% endif %}
+        {% assign l = l | plus: 1 %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleFaq(btn) {
+  var answer = btn.nextElementSibling;
+  var icon = btn.querySelector('.faq-icon');
+  var isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+  answer.style.maxHeight = isOpen ? '0px' : answer.scrollHeight + 'px';
+  answer.style.opacity = isOpen ? '0' : '1';
+  icon.textContent = isOpen ? '+' : '−';
+  btn.classList.toggle('is-open', !isOpen);
+}
+
+function showFaqCat(id, btn) {
+  document.querySelectorAll('.faq-category').forEach(function(el) { el.style.display = 'none'; });
+  document.querySelectorAll('.faq-nav .filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  var el = document.getElementById('faq-' + id);
+  if (el) el.style.display = 'block';
+  btn.classList.add('active');
+}
+</script>

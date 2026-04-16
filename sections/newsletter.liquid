@@ -1,0 +1,38 @@
+<section class="newsletter-section">
+  <div class="newsletter-section__inner">
+    <div class="newsletter-section__text">
+      <div class="hero__badge" style="margin-bottom:16px">{{ section.settings.badge | default: 'Exclusive Offers' }}</div>
+      <h2 class="newsletter-section__title">{{ section.settings.heading | default: 'Join the Inner Circle' }}</h2>
+      <p class="newsletter-section__sub">{{ section.settings.subheading | default: 'Be the first to discover new arrivals, exclusive deals, and fragrance stories.' }}</p>
+    </div>
+    <div class="newsletter-section__form">
+      {% form 'customer', id: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {% if form.posted_successfully? %}
+          <p class="newsletter-section__success">&#10003; Thank you for subscribing!</p>
+        {% else %}
+          <div class="newsletter-input-group">
+            <input type="email" name="contact[email]" placeholder="Your email address" required class="newsletter-input">
+            <button type="submit" class="btn btn--primary newsletter-btn">Subscribe</button>
+          </div>
+          {% if form.errors %}
+            <p style="color:#c0392b;font-size:12px;margin-top:8px">{{ form.errors | default_errors }}</p>
+          {% endif %}
+        {% endif %}
+      {% endform %}
+      <p class="newsletter-section__note">No spam, unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Exclusive Offers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Inner Circle" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Be the first to discover new arrivals, exclusive deals, and fragrance stories." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

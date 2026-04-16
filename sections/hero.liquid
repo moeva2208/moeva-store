@@ -1,0 +1,39 @@
+<div class="hero">
+  <div class="hero__content">
+    {% if section.settings.badge != blank %}
+      <div class="hero__badge">{{ section.settings.badge }}</div>
+    {% endif %}
+    <h1 class="hero__title">
+      {{ section.settings.heading | newline_to_br }}
+    </h1>
+    <p class="hero__text">{{ section.settings.subheading }}</p>
+    <div class="hero__actions">
+      {% if section.settings.btn_primary_label != blank %}
+        <a href="{{ section.settings.btn_primary_url }}" class="btn btn--primary">
+          {{ section.settings.btn_primary_label }}
+        </a>
+      {% endif %}
+      {% if section.settings.btn_secondary_label != blank %}
+        <a href="{{ section.settings.btn_secondary_url }}" class="btn btn--outline">
+          {{ section.settings.btn_secondary_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge Text", "default": "New Collection 2025" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "The Art of\nFragrance" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Discover the finest multi-brand perfumes from the Arab world and beyond. Over 30 prestigious houses, one destination." },
+    { "type": "text", "id": "btn_primary_label", "label": "Primary Button Label", "default": "Shop Collection" },
+    { "type": "url", "id": "btn_primary_url", "label": "Primary Button URL" },
+    { "type": "text", "id": "btn_secondary_label", "label": "Secondary Button Label", "default": "Our Story" },
+    { "type": "url", "id": "btn_secondary_url", "label": "Secondary Button URL" }
+  ],
+  "presets": [{ "name": "Hero Banner" }]
+}
+{% endschema %}

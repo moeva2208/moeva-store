@@ -1,0 +1,110 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Get in <span>Touch</span></h1>
+  <p class="page-hero__sub">We'd love to hear from you</p>
+</div>
+
+<section class="section">
+  <div class="contact-layout">
+
+    <div class="contact-info">
+      <h2 style="font-family:var(--font-heading);font-size:28px;font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px">
+        Contact <span style="color:var(--gold)">Information</span>
+      </h2>
+      <div class="contact-info-items">
+        <div class="contact-info-item">
+          <div class="contact-info-item__icon">&#128222;</div>
+          <div>
+            <div class="contact-info-item__label">Phone / WhatsApp</div>
+            <a href="tel:+97470470566" class="contact-info-item__value">+974 7047 0566</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-item__icon">&#9993;</div>
+          <div>
+            <div class="contact-info-item__label">Email</div>
+            <a href="mailto:info@scentique.com" class="contact-info-item__value">info@scentique.com</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-item__icon">&#128205;</div>
+          <div>
+            <div class="contact-info-item__label">Location</div>
+            <span class="contact-info-item__value">Doha, Qatar</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-item__icon">&#128336;</div>
+          <div>
+            <div class="contact-info-item__label">Business Hours</div>
+            <span class="contact-info-item__value">Sun–Thu: 9am–6pm</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px">Follow Us</div>
+        <div style="display:flex;gap:12px">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">TikTok</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      {% form 'contact', id: 'contact-form' %}
+        {% if form.posted_successfully? %}
+          <div class="form-success">
+            <div style="font-size:32px;margin-bottom:12px">&#10003;</div>
+            <p>Thank you for your message! We'll get back to you within 24 hours.</p>
+          </div>
+        {% else %}
+          {% if form.errors %}
+            <div class="form-errors">{{ form.errors | default_errors }}</div>
+          {% endif %}
+
+          <div class="form-row form-row--2col">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" name="contact[first_name]" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" name="contact[last_name]">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" name="contact[email]" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone (optional)</label>
+            <input class="form-input" type="tel" name="contact[phone]">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-input form-select" name="contact[subject]">
+              <option value="">Select a topic</option>
+              <option value="Order Enquiry">Order Enquiry</option>
+              <option value="Product Question">Product Question</option>
+              <option value="Return / Refund">Return / Refund</option>
+              <option value="Wholesale">Wholesale Enquiry</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input form-textarea" name="contact[body]" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+        {% endif %}
+      {% endform %}
+    </div>
+
+  </div>
+</section>

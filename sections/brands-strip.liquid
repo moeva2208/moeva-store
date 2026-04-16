@@ -1,0 +1,25 @@
+<div class="brands-strip">
+  <div class="brands-strip__row">
+    <span class="brands-strip__label">Brands:</span>
+    {% for link in linklists['brands-menu'].links %}
+      <a href="{{ link.url }}" class="brand-chip">{{ link.title }}</a>
+    {% else %}
+      {% assign quick_brands = 'All|Lattafa|Rasasi|Afnan|Armaf|Khadlaj|Paris Corner|Fragrance World|Zimaya' | split: '|' %}
+      {% for brand in quick_brands %}
+        {% if brand == 'All' %}
+          <a href="/collections/all" class="brand-chip">All</a>
+        {% else %}
+          <a href="/collections/{{ brand | handle }}" class="brand-chip">{{ brand }}</a>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Brands Strip",
+  "settings": [],
+  "presets": [{ "name": "Brands Strip" }]
+}
+{% endschema %}

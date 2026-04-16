@@ -1,0 +1,22 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">Sign <span>In</span></h1>
+</div>
+<section class="section">
+  <div style="max-width:440px;margin:0 auto">
+    {% form 'customer_login' %}
+      {{ form.errors | default_errors }}
+      <div style="margin-bottom:16px">
+        <label style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Email</label>
+        <div class="search-bar" style="margin-bottom:0"><input type="email" name="customer[email]" autocomplete="email"></div>
+      </div>
+      <div style="margin-bottom:24px">
+        <label style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Password</label>
+        <div class="search-bar" style="margin-bottom:0"><input type="password" name="customer[password]" autocomplete="current-password"></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Sign In</button>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
+        Don't have an account? <a href="{{ routes.account_register_url }}" style="color:var(--gold)">Register</a>
+      </p>
+    {% endform %}
+  </div>
+</section>

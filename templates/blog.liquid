@@ -1,0 +1,42 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">{{ blog.title | split: ' ' | first }} <span>{{ blog.title | split: ' ' | slice: 1, 5 | join: ' ' }}</span></h1>
+  <p class="page-hero__sub">Fragrance stories, guides &amp; news</p>
+</div>
+
+<section class="section">
+  {% paginate blog.articles by 9 %}
+    <div class="blog-grid">
+      {% for article in blog.articles %}
+        <article class="blog-card">
+          {% if article.image %}
+            <a href="{{ article.url }}" class="blog-card__img-wrap">
+              <img class="blog-card__img" src="{{ article.image | img_url: '600x400', crop: 'center' }}"
+                   alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy">
+            </a>
+          {% else %}
+            <a href="{{ article.url }}" class="blog-card__img-wrap blog-card__img-wrap--placeholder">
+              <span style="font-size:48px;opacity:.4">&#129714;</span>
+            </a>
+          {% endif %}
+          <div class="blog-card__body">
+            <div class="blog-card__meta">
+              <span class="blog-card__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+              {% if article.tags.size > 0 %}
+                <span class="blog-card__tag">{{ article.tags.first }}</span>
+              {% endif %}
+            </div>
+            <h2 class="blog-card__title">
+              <a href="{{ article.url }}">{{ article.title }}</a>
+            </h2>
+            <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+            <a href="{{ article.url }}" class="blog-card__read-more">Read More &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:48px">
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  {% endpaginate %}
+</section>

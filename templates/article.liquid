@@ -1,0 +1,145 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">{{ blog.title | split: ' ' | first }} <span>Journal</span></h1>
+</div>
+
+<section class="section">
+  {% render 'breadcrumb' %}
+
+  <div class="article-layout">
+
+    <!-- Main Article -->
+    <article class="article-main">
+
+      {% if article.image %}
+        <div class="article-hero-img">
+          <img src="{{ article.image | img_url: '1200x600', crop: 'center' }}"
+               alt="{{ article.image.alt | default: article.title | escape }}"
+               loading="lazy" style="width:100%;height:auto">
+        </div>
+      {% endif %}
+
+      <div class="article-meta">
+        <span class="article-meta__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+        {% if article.author %}
+          <span class="article-meta__sep">·</span>
+          <span class="article-meta__author">By {{ article.author }}</span>
+        {% endif %}
+        {% if article.tags.size > 0 %}
+          <span class="article-meta__sep">·</span>
+          {% for tag in article.tags %}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="article-meta__tag">{{ tag }}</a>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <h1 class="article-title">{{ article.title }}</h1>
+
+      <div class="article-body rte">
+        {{ article.content }}
+      </div>
+
+      <!-- Share -->
+      <div class="article-share">
+        <span class="article-share__label">Share</span>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}" target="_blank" class="article-share__btn">Facebook</a>
+        <a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ article.url }}&text={{ article.title | url_encode }}" target="_blank" class="article-share__btn">Twitter</a>
+        <a href="https://wa.me/?text={{ article.title | url_encode }}%20{{ shop.url }}{{ article.url }}" target="_blank" class="article-share__btn">WhatsApp</a>
+      </div>
+
+      <!-- Prev / Next -->
+      <div class="article-nav">
+        {% if blog.previous_article %}
+          <a href="{{ blog.previous_article }}" class="article-nav__link article-nav__link--prev">
+            <span class="article-nav__dir">&larr; Previous</span>
+          </a>
+        {% endif %}
+        {% if blog.next_article %}
+          <a href="{{ blog.next_article }}" class="article-nav__link article-nav__link--next">
+            <span class="article-nav__dir">Next &rarr;</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Comments -->
+      {% if blog.comments_enabled? %}
+        <div class="article-comments">
+          <h3 class="article-comments__title">Comments ({{ article.comments_count }})</h3>
+          {% if article.comments_count > 0 %}
+            {% for comment in article.comments %}
+              <div class="article-comment">
+                <div class="article-comment__header">
+                  <span class="article-comment__author">{{ comment.author }}</span>
+                  <span class="article-comment__date">{{ comment.created_at | date: "%B %d, %Y" }}</span>
+                </div>
+                <div class="article-comment__body">{{ comment.content }}</div>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <div class="article-comment-form">
+            <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px">Leave a Comment</h4>
+            {% form 'new_comment', article %}
+              {{ form.errors | default_errors }}
+              <div class="form-row form-row--2col">
+                <div class="form-group">
+                  <label class="form-label">Name</label>
+                  <input class="form-input" type="text" name="comment[author]" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input class="form-input" type="email" name="comment[email]" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Comment</label>
+                <textarea class="form-input form-textarea" name="comment[body]" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary">Post Comment</button>
+            {% endform %}
+          </div>
+        </div>
+      {% endif %}
+
+    </article>
+
+    <!-- Sidebar -->
+    <aside class="article-sidebar">
+
+      <div class="sidebar-block">
+        <h3 class="sidebar-block__title">Recent Posts</h3>
+        {% for a in blog.articles limit: 5 %}
+          {% unless a.handle == article.handle %}
+            <a href="{{ a.url }}" class="sidebar-post">
+              {% if a.image %}
+                <img src="{{ a.image | img_url: '80x80', crop: 'center' }}" alt="{{ a.title | escape }}" class="sidebar-post__img">
+              {% endif %}
+              <div>
+                <div class="sidebar-post__title">{{ a.title | truncate: 60 }}</div>
+                <div class="sidebar-post__date">{{ a.published_at | date: "%b %d, %Y" }}</div>
+              </div>
+            </a>
+          {% endunless %}
+        {% endfor %}
+      </div>
+
+      <div class="sidebar-block">
+        <h3 class="sidebar-block__title">Shop by Category</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <a href="/collections/men" class="sidebar-cat-link">Men's Fragrances</a>
+          <a href="/collections/women" class="sidebar-cat-link">Women's Fragrances</a>
+          <a href="/collections/unisex" class="sidebar-cat-link">Unisex</a>
+          <a href="/collections/oud" class="sidebar-cat-link">Oud Collection</a>
+          <a href="/collections/gift-sets" class="sidebar-cat-link">Gift Sets</a>
+        </div>
+      </div>
+
+      <div class="sidebar-block sidebar-block--gold">
+        <h3 style="font-family:var(--font-heading);font-size:20px;font-weight:300;letter-spacing:2px;margin-bottom:8px">New Arrivals</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Discover our latest fragrance additions</p>
+        <a href="/collections/new-arrivals" class="btn btn--outline" style="padding:10px 20px;font-size:10px">Shop Now</a>
+      </div>
+
+    </aside>
+
+  </div>
+</section>

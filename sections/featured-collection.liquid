@@ -1,0 +1,48 @@
+{% assign collection = collections[section.settings.collection] %}
+
+<section class="section {% if section.settings.dark_bg %}section--dark{% endif %}">
+  <div class="section__header">
+    <h2 class="section__title">
+      {{ section.settings.title | split: ' ' | first }}
+      <span>{{ section.settings.title | split: ' ' | last }}</span>
+    </h2>
+    {% if collection %}
+      <a href="{{ collection.url }}" class="section__link">View All &rarr;</a>
+    {% endif %}
+  </div>
+
+  <div class="product-grid">
+    {% if collection %}
+      {% for product in collection.products limit: section.settings.products_count %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for i in (1..4) %}
+        <div class="product-card" style="opacity:.4">
+          <div class="product-card__img" style="height:240px;background:var(--dark4)"></div>
+          <div class="product-card__info">
+            <div class="product-card__brand">Brand Name</div>
+            <div class="product-card__name">Fragrance Name</div>
+            <div class="product-card__notes">Notes · Notes · Notes</div>
+            <div class="product-card__footer">
+              <span class="product-card__price">$00</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section Title", "default": "Featured Fragrances" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_count", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "dark_bg", "label": "Dark background", "default": true }
+  ],
+  "presets": [{ "name": "Featured Collection" }]
+}
+{% endschema %}

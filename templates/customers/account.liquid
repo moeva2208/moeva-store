@@ -1,0 +1,99 @@
+<div class="page-hero">
+  <h1 class="page-hero__title">My <span>Account</span></h1>
+  <p class="page-hero__sub">Welcome back, {{ customer.first_name }}!</p>
+</div>
+
+<section class="section">
+  <div class="account-layout">
+
+    <div class="account-sidebar">
+      <a href="{{ routes.account_url }}" class="account-nav-link active">&#128100; Overview</a>
+      <a href="{{ routes.account_url }}/orders" class="account-nav-link">&#128230; Orders</a>
+      <a href="{{ routes.account_addresses_url }}" class="account-nav-link">&#128205; Addresses</a>
+      <a href="/pages/wishlist" class="account-nav-link">&#9825; Wishlist</a>
+      <a href="{{ routes.account_logout_url }}" class="account-nav-link" style="color:#c0392b;margin-top:16px;border-top:1px solid var(--border);padding-top:16px">&#128682; Sign Out</a>
+    </div>
+
+    <div>
+      <!-- Account Details -->
+      <div class="order-summary-block" style="margin-bottom:32px">
+        <h3 class="order-section-title">Account Details</h3>
+        <div class="order-summary-row">
+          <span>Name</span><span>{{ customer.first_name }} {{ customer.last_name }}</span>
+        </div>
+        <div class="order-summary-row">
+          <span>Email</span><span>{{ customer.email }}</span>
+        </div>
+        <div class="order-summary-row">
+          <span>Orders</span><span style="color:var(--gold)">{{ customer.orders_count }}</span>
+        </div>
+        <div class="order-summary-row">
+          <span>Total Spent</span><span style="color:var(--gold)">{{ customer.total_spent | money }}</span>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <h2 class="order-section-title">Recent Orders</h2>
+      {% if customer.orders.size > 0 %}
+        {% for order in customer.orders limit: 5 %}
+          <a href="{{ order.customer_url }}" class="order-row">
+            <div class="order-row__num">{{ order.name }}</div>
+            <div class="order-row__date">{{ order.created_at | date: "%b %d, %Y" }}</div>
+            <div>
+              <span class="order-status order-status--{{ order.financial_status }}">{{ order.financial_status | capitalize }}</span>
+            </div>
+            <div class="order-row__total">{{ order.total_price | money }}</div>
+            <div class="order-row__arrow" style="color:var(--gold)">&rarr;</div>
+          </a>
+        {% endfor %}
+        {% if customer.orders_count > 5 %}
+          <a href="{{ routes.account_url }}/orders" class="btn btn--outline" style="margin-top:16px;padding:10px 24px;font-size:10px">View All Orders</a>
+        {% endif %}
+      {% else %}
+        <div style="background:var(--dark3);border:1px solid var(--border);padding:40px;text-align:center">
+          <p style="color:var(--text-muted);margin-bottom:20px">You haven't placed any orders yet.</p>
+          <a href="/collections/all" class="btn btn--primary">Start Shopping</a>
+        </div>
+      {% endif %}
+
+      <!-- Default Address -->
+      {% if customer.default_address %}
+        <div style="margin-top:40px">
+          <h2 class="order-section-title">Default Address</h2>
+          <div class="address-card address-card--default" style="max-width:360px">
+            <div class="address-card__badge">Default</div>
+            <address class="address-card__address">
+              <strong>{{ customer.default_address.name }}</strong><br>
+              {{ customer.default_address.address1 }}<br>
+              {% if customer.default_address.address2 != blank %}{{ customer.default_address.address2 }}<br>{% endif %}
+              {{ customer.default_address.city }}, {{ customer.default_address.province_code }}<br>
+              {{ customer.default_address.country }}
+            </address>
+            <a href="{{ routes.account_addresses_url }}" class="btn btn--outline" style="padding:8px 20px;font-size:10px">Manage Addresses</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.order-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  transition: border-color var(--transition);
+  color: var(--text);
+}
+.order-row:hover { border-color: var(--gold); }
+.order-row__num { font-size: 13px; color: var(--gold); font-weight: 600; }
+.order-row__date { font-size: 12px; color: var(--text-muted); }
+.order-row__total { font-size: 15px; }
+.order-row__arrow { font-size: 16px; }
+</style>

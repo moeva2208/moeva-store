@@ -1,0 +1,46 @@
+<section class="section {% if section.settings.dark_bg %}section--dark{% endif %}">
+  <div class="section__header">
+    <h2 class="section__title">Our <span>Brands</span></h2>
+    <a href="/pages/brands" class="section__link">All Brands &rarr;</a>
+  </div>
+  <div class="brands-grid">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.url }}" class="brand-tile" {{ block.shopify_attributes }}>
+        {% if block.settings.logo %}
+          <img src="{{ block.settings.logo | img_url: '200x' }}" alt="{{ block.settings.name }}" loading="lazy">
+        {% else %}
+          <span class="brand-tile__name">{{ block.settings.name }}</span>
+        {% endif %}
+      </a>
+    {% else %}
+      {% assign default_brands = 'Lattafa|Rasasi|Afnan|Armaf|Khadlaj|Paris Corner|Fragrance World|Zimaya|Riiffs|Rue Broca|Nusuk|Hamidi' | split: '|' %}
+      {% for brand in default_brands %}
+        <a href="/collections/{{ brand | handle }}" class="brand-tile">
+          <span class="brand-tile__name">{{ brand }}</span>
+        </a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brands Showcase",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "checkbox", "id": "dark_bg", "label": "Dark background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand Name" },
+        { "type": "url", "id": "url", "label": "Collection URL" },
+        { "type": "image_picker", "id": "logo", "label": "Brand Logo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Brands Showcase" }]
+}
+{% endschema %}
