@@ -27,7 +27,7 @@
               {{ item }} <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>{{ shipping_faqs[i | plus: 1] }}</p>
+              <p>{{ shipping_faqs.i | plus: renamed_variable_1 }}</p>
             </div>
           </div>
         {% endif %}
@@ -47,7 +47,7 @@
               {{ item }} <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>{{ product_faqs[j | plus: 1] }}</p>
+              <p>{{ product_faqs.j | plus: renamed_variable_1 }}</p>
             </div>
           </div>
         {% endif %}
@@ -67,7 +67,7 @@
               {{ item }} <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>{{ return_faqs[k | plus: 1] }}</p>
+              <p>{{ return_faqs.k | plus: renamed_variable_1 }}</p>
             </div>
           </div>
         {% endif %}
@@ -87,7 +87,7 @@
               {{ item }} <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>{{ wholesale_faqs[l | plus: 1] }}</p>
+              <p>{{ wholesale_faqs.l | plus: renamed_variable_1 }}</p>
             </div>
           </div>
         {% endif %}
@@ -117,3 +117,22 @@ function showFaqCat(id, btn) {
   btn.classList.add('active');
 }
 </script>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ shipping_faqs[i | plus: 1] }}"
+  to: "{{ shipping_faqs.i | plus: renamed_variable_1 }}"
+  position: 1669..1717
+- from: "{{ product_faqs[j | plus: 1] }}"
+  to: "{{ product_faqs.j | plus: renamed_variable_1 }}"
+  position: 3077..3124
+- from: "{{ return_faqs[k | plus: 1] }}"
+  to: "{{ return_faqs.k | plus: renamed_variable_1 }}"
+  position: 4309..4355
+- from: "{{ wholesale_faqs[l | plus: 1] }}"
+  to: "{{ wholesale_faqs.l | plus: renamed_variable_1 }}"
+  position: 5444..5493
+{% endcomment %}

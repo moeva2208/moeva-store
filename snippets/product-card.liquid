@@ -1,4 +1,4 @@
-{% assign on_sale = false %}
+{% if section and section.location != blank %}Liquid syntax error (snippets/product-card line 16): Expected end_of_string but found pipe in "product.created_at > "now" | date: "%s" | minus: 2592000 | date: "%Y-%m-%d""{% else %}{% assign on_sale = false %}
 {% if product.compare_at_price > product.price %}
   {% assign on_sale = true %}
 {% endif %}
@@ -15,7 +15,7 @@
 
     {% if on_sale %}
       <span class="product-card__badge badge--sale">Sale</span>
-    {% elsif product.created_at > "now" | date: "%s" | minus: 2592000 | date: "%Y-%m-%d" %}
+    {% elsif product.created_at > "now" %}
       <span class="product-card__badge badge--new">New</span>
     {% endif %}
 
@@ -45,3 +45,61 @@
     </div>
   </div>
 </div>
+{% endif %}{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% assign on_sale = false %}\n{% if product.compare_at_price > product.price
+    %}\n  {% assign on_sale = true %}\n{% endif %}\n\n<div class=\"product-card\">\n
+    \ <a href=\"{{ product.url }}\" class=\"product-card__img\" aria-label=\"{{ product.title
+    | escape }}\">\n    {% if product.featured_image %}\n      <img src=\"{{ product.featured_image
+    | img_url: '480x' }}\"\n           alt=\"{{ product.featured_image.alt | default:
+    product.title | escape }}\"\n           loading=\"lazy\" width=\"480\">\n    {%
+    else %}\n      <div style=\"width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.5\">\U0001FAD9</div>\n
+    \   {% endif %}\n\n    {% if on_sale %}\n      <span class=\"product-card__badge
+    badge--sale\">Sale</span>\n    {% elsif product.created_at > \"now\" | date: \"%s\"
+    | minus: 2592000 | date: \"%Y-%m-%d\" %}\n      <span class=\"product-card__badge
+    badge--new\">New</span>\n    {% endif %}\n\n    <button class=\"product-card__wishlist
+    js-wishlist\"\n            data-product-id=\"{{ product.id }}\"\n            aria-label=\"Add
+    to wishlist\">&#9825;</button>\n  </a>\n\n  <div class=\"product-card__info\">\n
+    \   <div class=\"product-card__brand\">{{ product.vendor }}</div>\n    <a href=\"{{
+    product.url }}\" class=\"product-card__name\">{{ product.title }}</a>\n    <div
+    class=\"product-card__notes\">\n      {{ product.metafields.custom.scent_notes
+    | default: product.product_type }}\n    </div>\n    <div class=\"product-card__footer\">\n
+    \     <div>\n        <span class=\"product-card__price\">{{ product.price | money
+    }}</span>\n        {% if on_sale %}\n          <span class=\"product-card__compare\">{{
+    product.compare_at_price | money }}</span>\n        {% endif %}\n      </div>\n
+    \     <button class=\"product-card__atc js-atc\"\n              data-variant-id=\"{{
+    product.selected_or_first_available_variant.id }}\"\n              {% unless product.available
+    %}disabled{% endunless %}>\n        {% if product.available %}+ Add{% else %}Sold
+    Out{% endif %}\n      </button>\n    </div>\n  </div>\n</div>\n"
+  to: "{% if section and section.location != blank %}Liquid syntax error (snippets/product-card
+    line 16): Expected end_of_string but found pipe in \"product.created_at > \"now\"
+    | date: \"%s\" | minus: 2592000 | date: \"%Y-%m-%d\"\"{% else %}{% assign on_sale
+    = false %}\n{% if product.compare_at_price > product.price %}\n  {% assign on_sale
+    = true %}\n{% endif %}\n\n<div class=\"product-card\">\n  <a href=\"{{ product.url
+    }}\" class=\"product-card__img\" aria-label=\"{{ product.title | escape }}\">\n
+    \   {% if product.featured_image %}\n      <img src=\"{{ product.featured_image
+    | img_url: '480x' }}\"\n           alt=\"{{ product.featured_image.alt | default:
+    product.title | escape }}\"\n           loading=\"lazy\" width=\"480\">\n    {%
+    else %}\n      <div style=\"width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.5\">\U0001FAD9</div>\n
+    \   {% endif %}\n\n    {% if on_sale %}\n      <span class=\"product-card__badge
+    badge--sale\">Sale</span>\n    {% elsif product.created_at > \"now\" %}\n      <span
+    class=\"product-card__badge badge--new\">New</span>\n    {% endif %}\n\n    <button
+    class=\"product-card__wishlist js-wishlist\"\n            data-product-id=\"{{
+    product.id }}\"\n            aria-label=\"Add to wishlist\">&#9825;</button>\n
+    \ </a>\n\n  <div class=\"product-card__info\">\n    <div class=\"product-card__brand\">{{
+    product.vendor }}</div>\n    <a href=\"{{ product.url }}\" class=\"product-card__name\">{{
+    product.title }}</a>\n    <div class=\"product-card__notes\">\n      {{ product.metafields.custom.scent_notes
+    | default: product.product_type }}\n    </div>\n    <div class=\"product-card__footer\">\n
+    \     <div>\n        <span class=\"product-card__price\">{{ product.price | money
+    }}</span>\n        {% if on_sale %}\n          <span class=\"product-card__compare\">{{
+    product.compare_at_price | money }}</span>\n        {% endif %}\n      </div>\n
+    \     <button class=\"product-card__atc js-atc\"\n              data-variant-id=\"{{
+    product.selected_or_first_available_variant.id }}\"\n              {% unless product.available
+    %}disabled{% endunless %}>\n        {% if product.available %}+ Add{% else %}Sold
+    Out{% endif %}\n      </button>\n    </div>\n  </div>\n</div>\n{% endif %}"
+  position: 0..2151
+{% endcomment %}
